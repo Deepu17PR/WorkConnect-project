@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <title>Job Posted</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        /* ================= NAVBAR ================= */
+        .navbar {
+            background-color: #1e293b;
+            color: white;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+            margin: 0;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #38bdf8;
+        }
+
+        /* ================= BODY ================= */
+        body {
+            background-image: url("{% static 'images/workerprofilebackground.jpg' %}");
+            min-height: 100vh;
+            font-family: "Segoe UI", sans-serif;
+            padding-top: 90px; /* space for navbar */
+        }
+
+        /* Glass Card */
+        .page-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(10px);
+            border-radius: 18px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+            padding: 35px;
+            animation: fadeUp 0.6s ease-in-out;
+            
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Success Banner */
+        .success-box {
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+            color: #fff;
+            border-radius: 16px;
+            padding: 22px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .back-link {
+            text-decoration: none;
+            font-weight: 600;
+            color: #0d6efd;
+        }
+
+        .header-row {
+            border-bottom: 2px dashed #ddd;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .badge-skill {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 13px;
+        }
+
+        .price-tag {
+            font-weight: 700;
+            color: #198754;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            border: none;
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #f7971e, #ffd200);
+            border: none;
+            color: #000;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ff416c, #ff4b2b);
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar">
+    <div class="logo fw-bold">WORKCONNECT</div>
+    <ul class="nav-links">
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'about' %}">About</a></li>
+        <li><a href="{% url 'contact' %}">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- ================= CONTENT ================= -->
+<div class="container py-5">
+
+   
+
+    <div class="page-card">
+
+        <div class="success-box">
+            <h4 class="mb-1">
+                <i class="bi bi-check-circle-fill"></i> Job Posted Successfully
+            </h4>
+            <small>Your job is live and visible to workers</small>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center header-row">
+            <h5 class="mb-0">
+                <i class="bi bi-briefcase-fill text-primary"></i> Your Posted Jobs
+            </h5>
+            <a href="{% url 'post_job' client.id %}" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i> Post New Job
+            </a>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle text-center">
+                <thead>
+                    <tr>
+                        <th>Job Title</th>
+                        <th>Skill</th>
+                        <th>Price</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for job in jobs %}
+                    <tr>
+                        <td><strong>{{ job.title }}</strong></td>
+                        <td><span class="badge-skill">{{ job.skill_required }}</span></td>
+                        <td class="price-tag">₹ {{ job.price }}</td>
+                        <td>
+                            <a href="{% url 'edit_job' job.id %}" class="btn btn-warning btn-sm">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <a href="{% url 'delete_job' job.id %}"
+                               class="btn btn-danger btn-sm"
+                               onclick="return confirm('Are you sure you want to delete this job?');">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="text-muted py-4">
+                            <i class="bi bi-inbox fs-2"></i><br>
+                            No jobs posted yet
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

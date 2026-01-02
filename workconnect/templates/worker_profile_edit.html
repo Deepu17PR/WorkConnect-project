@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body {
+            background-image: url("{% static 'images/workerprofilebackground1.jpg' %}");
+            background-repeat: no-repeat;
+            background-size: cover;
+            min-height: 100vh;
+            display: flex;
+            /* justify-content: center; */
+            align-items: center;
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            position: absolute;
+            right: 50px;
+        }
+
+        .card {
+            width: 300px;
+            padding: 35px 30px;
+            border-radius: 20px;
+            background: #ffffff;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        h2 {
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: #343a40;
+        }
+
+        .input-group {
+            margin-top: 15px;
+        }
+
+        .input-group-text {
+            background: #f1f3f6;
+            border: 1px solid #ced4da;
+            border-radius: 10px 0 0 10px;
+        }
+
+        input.form-control {
+            border-radius: 0 10px 10px 0;
+            border-left: none;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #6a11cb;
+            box-shadow: 0 0 8px rgba(106,17,203,0.25);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 12px;
+            margin-top: 25px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            background: linear-gradient(90deg, #6a11cb, #2575fc);
+            border: none;
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(90deg, #2575fc, #6a11cb);
+            transform: translateY(-2px);
+        }
+
+        .back-link {
+            display: block;
+            margin-top: 18px;
+            color: #6a11cb;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .back-link:hover {
+            color: #2575fc;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Edit Profile</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <!-- Name Input -->
+        <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-person"></i></span>
+            <input type="text" class="form-control" name="name" value="{{ worker.name }}" placeholder="Full Name" required>
+        </div>
+
+        <!-- Skill Input -->
+        <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-gear"></i></span>
+            <input type="text" class="form-control" name="skill" value="{{ worker.skill }}" placeholder="Skill" required>
+        </div>
+
+        <!-- Phone Input -->
+        <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-telephone"></i></span>
+            <input type="text" class="form-control" name="phone" value="{{ worker.phone }}" placeholder="Phone Number" required>
+        </div>
+
+        <button class="btn btn-primary" type="submit">Update Profile</button>
+
+        <a class="back-link" href="{% url 'worker_welcome' worker.id %}">Back</a>
+    </form>
+</div>
+
+</body>
+</html>

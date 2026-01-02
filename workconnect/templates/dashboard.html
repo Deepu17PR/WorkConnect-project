@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+
+    <!-- Bootstrap CSS -->
+    <link 
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" 
+        rel="stylesheet"
+    >
+
+    <style>
+        body {
+            background: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .container {
+            margin-top: 50px;
+        }
+
+        h2 {
+            color: #0d6efd;
+            font-weight: 600;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .logout-btn {
+            display: inline-block;
+            margin-bottom: 30px;
+            background: linear-gradient(45deg, #dc3545, #fd7e14);
+            color: #fff;
+            padding: 8px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+        .logout-btn:hover {
+            background: linear-gradient(45deg, #fd7e14, #dc3545);
+            transform: translateY(-2px);
+            color: #fff;
+        }
+
+        .card {
+            margin-bottom: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            background: #fff;
+            padding: 20px 25px;
+        }
+
+        table th {
+            background-color: #0d6efd;
+            color: #fff;
+            text-align: center;
+        }
+
+        table td, table th {
+            vertical-align: middle;
+            text-align: center;
+        }
+
+        .btn-delete {
+            background: #dc3545;
+            color: #fff;
+            border-radius: 8px;
+            padding: 5px 12px;
+            text-decoration: none;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+        .btn-delete:hover {
+            background: #a71d2a;
+            transform: translateY(-2px);
+            color: #fff;
+        }
+
+        @media (max-width: 768px) {
+            table th, table td {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Welcome Admin</h2>
+    <div class="text-center">
+        <a href="{% url 'home' %}" class="logout-btn">Logout</a>
+    </div>
+
+    <!-- Workers Section -->
+    <div class="card">
+        <h4 class="mb-3">Workers</h4>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Skill</th>
+                        <th>Phone</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for w in workers %}
+                    <tr>
+                        <td>{{ w.name }}</td>
+                        <td>{{ w.skill }}</td>
+                        <td>{{ w.phone }}</td>
+                        <td>
+                            <a href="{% url 'delete_worker' w.id %}" class="btn-delete">Delete</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Clients Section -->
+    <div class="card">
+        <h4 class="mb-3">Clients</h4>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Phone</th>
+                        <!-- <th>Job Title</th> -->
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for c in clients %}
+                    <tr>
+                        <td>{{ c.name }}</td>
+                        <td>{{ c.phone }}</td>
+                        <!-- <td>{{ c.job_title }}</td> -->
+                        <td>
+                            <a href="{% url 'delete_client' c.id %}" class="btn-delete">Delete</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

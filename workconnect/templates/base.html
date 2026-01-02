@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}My Project{% endblock %}</title>
+    <style>
+        /* NAVBAR CSS */
+        .navbar {
+            background-color: #1e293b;
+            color: white;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            
+        }
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+        }
+        .btn {
+            background: #38bdf8;
+            padding: 6px 14px;
+            border-radius: 5px;
+            color: black;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">MyProject</div>
+    <ul class="nav-links">
+        <li><a href="{% url 'home' %}">home</a></li>
+        <li><a href="{% url 'about' %}">about</a></li>
+        <li><a href="{% url 'contact' %}">contact</a></li>
+    </ul>
+</nav>
+
+{% block content %}{% endblock %}
+
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Posted Jobs</title>
+</head>
+<body>
+
+<h2>{{ client.name }} — Posted Jobs</h2>
+
+{% for job in jobs %}
+<div style="border:1px solid #ccc; padding:10px; margin-bottom:10px;">
+    <h3>{{ job.title }}</h3>
+    <p><b>Description:</b> {{ job.description }}</p>
+    <p><b>Price:</b> {{ job.price }}</p>
+    <p><b>Skill Required:</b> {{ job.skill_required }}</p>
+    <p><b>Phone:</b> {{ job.phone }}</p>
+</div>
+{% empty %}
+<p>No jobs posted yet.</p>
+{% endfor %}
+
+</body>
+</html>
